@@ -12,7 +12,7 @@
 
 import { NextResponse } from "next/server"
 
-const BACKEND_URL = process.env.BACKEND_URL || "https://greensignal.onrender.com"
+const BACKEND_URL = process.env.BACKEND_URL || "https://greensignal-d8n0.onrender.com"
 
 function sanitizeJson(raw: string): string {
   let s = raw.trim()
