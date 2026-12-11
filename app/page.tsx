@@ -35,19 +35,22 @@ function AppContent() {
         const data = await auditBrand(url)
 
         setReport(data)
-
-        // Save to history
-        await addToHistory(data)
-
-        // If brand is already in watchlist, update its stored report
-        if (isInWatchlist(url)) {
-          await updateWatchlistReport(url, data)
-          if (data.sustainabilityScore < 50) {
-            notifyLowScore(data.brandName, data.sustainabilityScore)
-          }
-        }
-
         setAppState("report")
+
+        // Saving is best-effort: a database failure must not hide the report
+        try {
+          await addToHistory(data)
+
+          // If brand is already in watchlist, update its stored report
+          if (isInWatchlist(url)) {
+            await updateWatchlistReport(url, data)
+            if (data.sustainabilityScore < 50) {
+              notifyLowScore(data.brandName, data.sustainabilityScore)
+            }
+          }
+        } catch (saveErr) {
+          console.error("Saving audit failed:", saveErr)
+        }
       } catch (err) {
         const message =
           err instanceof AuditError
