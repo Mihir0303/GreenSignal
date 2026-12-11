@@ -49,7 +49,11 @@ interface StoreValue {
 /*  SWR fetcher                                                        */
 /* ------------------------------------------------------------------ */
 
-const fetcher = (url: string) => fetch(url).then((r) => r.json())
+const fetcher = async (url: string) => {
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`Request failed: ${r.status}`)
+  return r.json()
+}
 
 /* ------------------------------------------------------------------ */
 /*  Context                                                            */
